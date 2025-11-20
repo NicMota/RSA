@@ -6,43 +6,58 @@
 
 long long poww(long x, long y)
 {
-  while(y!=0)
-  {
-    x *=x;
-    y--;
-  }
-  return x;
+    long long result = 1;
+
+    while(y!=0)
+    {
+        if(y&1)
+            result *= x;
+
+        x*=x;
+        y>>=1;
+    }
+    return result;
 }
 
-int m_rabin(int d,int b)
+long long modpow(long long a, long long e, long long mod) {
+    long long res = 1;
+    a %= mod;
+    while (e > 0) {
+        if (e & 1)
+            res = (res * a) % mod;
+        a = (a * a) % mod;
+        e >>= 1;
+    }
+    return res;
+}
+
+int m_rabin(long long d,int b)
 {
-    int temp = d-1;
+    long long q = d-1;
     int k = 0;
-    int q = 0;
-    while(temp%2==0){
-        temp = temp/2;
+
+
+    while(q%2==0){
+        q/=2;
         k++;
     }
 
-    q = (d-1)/poww(2,k);
-    printf("d = 2^%d*%d",k,q);
+    printf("\n%lld = 2^%d*%lld + 1 \n",d,k,q);
     
-    int not_one = 1;
-    for(int i = 0; i < k;i++)
-    {
-        int a = (long) poww(b,poww(2,i)*q)%d;
+    long long x = modpow(b, q, d);
 
-        if(a!=1)
-            not_one = 0 ;
-
-        if(a==1 && (long) poww(b,poww(2,i-1)*q)%d == d-1)
-            return 1;
-        
-    }
-    if(not_one)
+    if(x==1 || x==d-1)
         return 1;
 
+    for(int i = 1; i<k; i++)
+    {
+        x = (x*x) % d;
+        if(x==d-1)
+            return 1;
+    }
+
     return 0;
+
 }
 
 double P(int m,long n,int e)
@@ -52,16 +67,19 @@ double P(int m,long n,int e)
 
 int precypher(char *m)
 {
-
+    
 }
 
 long find_prime_number(int N)
 {   
-    long prime = (long )poww(10, N);
+    long long prime = (long)  poww(10, N) * (rand() % 10 +1);
     
+
     int u = 0;
     // int temp_u = 0;
     // long temp_prime = 0;
+
+    //maybe change it to do only until 3ln(N)
     while(1){
         
         for(int i = 0; i<30;i++)
@@ -69,15 +87,18 @@ long find_prime_number(int N)
             if(m_rabin(prime, i))
                 u++;
         }
-        if(u==30)
+        if(u==30){
+            printf("\nachou primo!! %lld\n",prime);
             return prime;
+        }
         // if(u>temp_u){
         //     temp_u = u;
         //     temp_prime = prime;
         // }
+
         prime++;
     }
-
+  
     // return temp_prime; //strong pseudoprime
 }
 
