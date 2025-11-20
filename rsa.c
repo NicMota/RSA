@@ -1,5 +1,5 @@
 
-#include <math.h>
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
@@ -42,7 +42,7 @@ int m_rabin(long long d,int b)
         k++;
     }
 
-    printf("\n%lld = 2^%d*%lld + 1 \n",d,k,q);
+ 
     
     long long x = modpow(b, q, d);
 
@@ -60,19 +60,15 @@ int m_rabin(long long d,int b)
 
 }
 
-double P(int m,long n,int e)
-{
-    return (long) poww(m,e)%n;
-}
 
 int precypher(char *m)
 {
-    
+    return 0;
 }
 
 long find_prime_number(int N)
 {   
-    long long prime = (long)  poww(10, N) * (rand() % 10 +1);
+    long long prime = (long)  poww(10, N) * (rand() % 3 + 1);
     
 
     int u = 0;
@@ -81,8 +77,8 @@ long find_prime_number(int N)
 
     //maybe change it to do only until 3ln(N)
     while(1){
-        
-        for(int i = 0; i<30;i++)
+        u = 0;
+        for(int i = 1; i<=30;i++)
         {
             if(m_rabin(prime, i))
                 u++;
@@ -102,22 +98,38 @@ long find_prime_number(int N)
     // return temp_prime; //strong pseudoprime
 }
 
+long long P(int m,long n,int e)
+{
+    return modpow(m,e,n);
+}
+
+long long S(int m, long long n, long long f)
+{
+       return modpow(m,f,n);
+}
+
 int main()
 {
     srand(time(NULL));
 
-    char *m;
+    char m[100];   scanf(" %s",m);
+ 
     
-    int size; scanf("%d", &size);
+    int size; scanf(" %d", &size);
 
     long p = find_prime_number(size/2);
     long q = find_prime_number(size/2);
 
+    while(p==q)
+        p = find_prime_number(size/2);
+
     long long n = p*q; // public key
 
-    int o = (p-1)*(q-1);
+    long long o = (p-1)*(q-1);
 
     int e = 65537;
+
+    printf("\ncyphertext: \n%lld",P(atoi(m),n,e));
 
  
 
